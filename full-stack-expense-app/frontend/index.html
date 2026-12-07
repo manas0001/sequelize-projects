@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <form onsubmit="addExpense(event)">
+      <label for="amount">Choose Expense Amount:</label>
+      <input type="number" id="amount" name="amount" />
+      <label for="description">Description:</label>
+      <input type="text" name="description" />
+      <label for="category">Chose a category:</label>
+      <select name="category" id="categoryId" required>
+        <option value="" hidden selected>Categories</option>
+        <option value="fuel">Fuel</option>
+        <option value="food">Food</option>
+        <option value="movie">Movie</option>
+        <option value="electricity">Electricity</option>
+        <option value="rent">Rent</option>
+      </select>
+      <button id="btn">Add Expense</button>
+    </form>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="./index.js"></script>
+    <ul id="expense-list"></ul>
+  </body>
+</html>
