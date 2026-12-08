@@ -1,0 +1,117 @@
+* {
+  font-family: Arial, Helvetica, sans-serif;
+}
+/* container style */
+body {
+  background-color: lightpink;
+}
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+/* create post styles */
+.create-post-heading,
+.posts-heading {
+  align-self: center;
+}
+
+.create-post {
+  align-self: center;
+  display: flex;
+  width: 30%;
+  background-color: white;
+  flex-direction: column;
+  border: 1px solid black;
+  padding: 30px;
+  border: none;
+  border-radius: 5px;
+  margin-bottom: 50px;
+}
+
+.create-post label {
+  height: 30px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.post-link {
+  height: 30px;
+  border-color: rgb(214, 207, 207);
+  border-style: solid;
+  border-radius: 3px;
+  border-width: 1px;
+}
+
+.post-link:focus {
+  outline: none;
+}
+
+.post-description {
+  height: 50px;
+  border-color: rgb(214, 207, 207);
+  border-style: solid;
+  border-radius: 3px;
+  border-width: 1px;
+}
+
+.post-description:focus {
+  outline: none;
+}
+
+.create-post-btn {
+  margin-left: 0;
+  padding: 10px 20px;
+  margin-right: 70%;
+  margin-top: 16px;
+  border: none;
+  border-radius: 3px;
+  background-color: rgb(89, 196, 89);
+  color: white;
+  font-weight: 600;
+}
+
+/* posts styles */
+
+.posts {
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  padding: 26px;
+  background-color: rgb(61, 60, 60);
+  border: none;
+  border-radius: 8px;
+}
+
+.user-name {
+  color: white;
+}
+
+.comment-box {
+  width: 80%;
+  box-sizing: border-box;
+  display: block;
+  margin: 0 auto;
+  align-self: center;
+  margin-top: 4px;
+  margin-bottom: 4px;
+}
+.input-comment {
+  width: 200px;
+  margin-left: 60px;
+}
+.send-comment {
+  margin-right: 40px;
+}
+
+.comment-list {
+  list-style: none;
+  color: white;
+  align-self: start;
+}
+li {
+  margin-top: 4px;
+}
