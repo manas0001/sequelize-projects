@@ -5,68 +5,108 @@ const postsContainer = document.getElementById('posts-container');
 const uri = 'http://localhost:3000';
 
 document.addEventListener('DOMContentLoaded', async () => {
-  const response = await axios.get(`${uri}/posts`);
-  for (const post of response.data.posts) {
-    renderPost(post);
+  try {
+    const response = await axios.get(`${uri}/posts`);
+    for (const post of response.data.posts) {
+      renderPost(post);
+    }
+  } catch (error) {
+    console.log(error);
   }
 });
 
 createPostButton.addEventListener('click', async () => {
-  const post = {
-    link: linkInput.value.trim(),
-    description: descriptionInput.value.trim(),
-  };
+  try {
+    const post = {
+      link: linkInput.value.trim(),
+      description: descriptionInput.value.trim(),
+    };
 
-  const response = await axios.post(`${uri}/posts`, { ...post });
+    const response = await axios.post(`${uri}/posts`, { ...post });
 
-  renderPost(response.data.post);
-  linkInput.value = '';
-  descriptionInput.value = '';
+    renderPost(response.data.post);
+    linkInput.value = '';
+    descriptionInput.value = '';
+  } catch (error) {
+    console.log(error);
+  }
 });
 
-function renderPost(post) {
-  const postElement = document
-    .getElementById('post-template')
-    .content.firstElementChild.cloneNode(true);
-  const image = postElement.querySelector('img');
-  const commentInput = postElement.querySelector('.input-comment');
-  const sendCommentButton = postElement.querySelector('.send-comment');
-  const commentList = postElement.querySelector('.comment-list');
+async function renderPost(post) {
+  try {
+    const postElement = document.createElement('div');
+    postElement.className = 'post';
 
-  image.src = post.link;
-  postElement.querySelector('.user-name span').textContent = post.description;
-  postsContainer.appendChild(postElement);
+    const img = document.createElement('img');
+    img.src = post.link;
+    img.alt = 'Post image';
 
-  sendCommentButton.addEventListener('click', async () => {
-    const comment = commentInput.value.trim();
-    const response = await axios.post(`${uri}/comments`, {
-      PostId: post.id,
-      comment,
-    });
+    const about = document.createElement('p');
+    about.innerHTML = `<p class="user-name">User: <span>${post.description}</span></p>`;
 
-    renderComment(response.data.comment, commentList);
-    commentInput.value = '';
-  });
+    const commentButton = document.createElement('button');
+    commentButton.textContent = 'Comment';
+    commentButton.onclick = () => expandComment(postElement, post.id);
 
-  axios
-    .get(`${uri}/comments/${post.id}`)
-    .then((response) => {
-      for (const comment of response.data.comments) {
-        renderComment(comment, commentList);
-      }
-    })
-    .catch((error) => {
-      if (error.response?.status !== 404) {
-        console.error('Could not get comments:', error);
-      }
-    });
+    postElement.append(img, about, commentButton);
+
+    postsContainer.appendChild(postElement);
+  } catch (error) {
+    console.log('Error in render post: ', error);
+  }
 }
 
-function renderComment(comment, commentList) {
-  const item = document.createElement('li');
-  item.textContent = 'anonymus: ';
-  const commentText = document.createElement('span');
-  commentText.textContent = comment.comment;
-  item.appendChild(commentText);
-  commentList.appendChild(item);
+async function expandComment(postElement, id) {
+  try {
+    const commentBox = document.createElement('div');
+    commentBox.className = 'comment-box';
+
+    const inputElement = document.createElement('input');
+    inputElement.className = 'input-comment';
+    inputElement.type = 'text';
+    inputElement.placeholder = 'Write a Comment';
+
+    const sendButton = document.createElement('button');
+    sendButton.className = 'send-comment';
+    sendButton.textContent = 'Send';
+
+    sendButton.onclick = () => {
+      createComment(id, inputElement.value);
+    };
+    inputElement.value = '';
+
+    commentBox.append(inputElement, sendButton);
+
+    const ul = document.createElement('ul');
+    ul.className = 'comment-list';
+    ul.id = `list-${id}`;
+    postElement.append(commentBox, ul);
+
+    const response = await axios.get(`${uri}/comments/${id}`);
+
+    console.log(response);
+
+    const comments = response.data.comments;
+    console.log(comments);
+
+    if (comments.length > 0) {
+      for (let comment of comments) {
+        populateComment(id, comment);
+      }
+    }
+  } catch (error) {
+    console.log('Error in expandComment: ', error);
+  }
+}
+
+async function createComment(id, text) {
+  const response = await axios.post(`${uri}/comments/`, { PostId: id, comment: text });
+  populateComment(id, response.data.comment);
+}
+
+function populateComment(id, comment) {
+  const ul = document.getElementById(`list-${id}`);
+  const li = document.createElement('li');
+  li.textContent = `Anonymus: ${comment.comment}`;
+  ul.append(li);
 }

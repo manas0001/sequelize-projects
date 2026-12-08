@@ -21,6 +21,7 @@ body {
   align-self: center;
   display: flex;
   width: 30%;
+  min-width: 400px;
   background-color: white;
   flex-direction: column;
   border: 1px solid black;
@@ -28,6 +29,7 @@ body {
   border: none;
   border-radius: 5px;
   margin-bottom: 50px;
+  /* flex: 1 1 400px; */
 }
 
 .create-post label {
@@ -73,17 +75,24 @@ body {
 }
 
 /* posts styles */
-
-.posts {
-  align-self: center;
+.posts-container {
   display: flex;
   flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
 
+.post {
+  min-width: 400px;
+  width: 30%;
+  display: flex;
+  flex-direction: column;
   align-items: center;
   padding: 26px;
   background-color: rgb(61, 60, 60);
   border: none;
   border-radius: 8px;
+  margin-bottom: 60px;
 }
 
 .user-name {
@@ -111,7 +120,11 @@ body {
   list-style: none;
   color: white;
   align-self: start;
+  overflow-wrap: anywhere;
 }
 li {
   margin-top: 4px;
+}
+img {
+  width: 100%;
 }
