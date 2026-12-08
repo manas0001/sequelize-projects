@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Social Media</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1 class="create-post-heading">Create a Post</h1>
+      <div class="create-post">
+        <label for="link">Post Link:</label>
+        <input id="link" class="post-link" type="url" required />
+
+        <label for="description">Post Description:</label>
+        <input id="description" class="post-description" type="text" />
+
+        <button id="create-post-btn" class="create-post-btn">Create Post</button>
+      </div>
+      <h1 class="posts-heading">Posts</h1>
+      <div id="posts-container" class="posts-container">
+        <!-- <div class="post">
+          <img src="image.jpeg" alt="image" />
+          <p class="user-name">User: <span>abc</span></p>
+          <button class="comment-btn">Comment</button>
+          <div class="comment-box">
+            <input hidden class="input-comment" type="text" placeholder="Write a Comment" />
+            <button hidden class="send-comment">Send</button>
+          </div>
+          <ul class="comment-list">
+            <li>Anonymus: <span>Comment1</span></li>
+            <li>Comment1</li>
+          </ul>
+        </div> -->
+      </div>
+      <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+      <script src="index.js"></script>
+    </div>
+  </body>
+</html>
